@@ -3,7 +3,7 @@
 **Course Topic:** *Create Simple Chatbot with Open Source LLMs (LLM will be on your computer)*  
 **Project Type:** University Generative AI Course — Group Project  
 **Stack:** Python · Streamlit · Ollama · SQLite · `requests`
-
+**Privacy Note:** Keep local conversation databases and personal chat history out of version control.
 ---
 
 ## 1. Project Overview
