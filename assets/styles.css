@@ -1,0 +1,542 @@
+/* Minimalist AI Product Theme — Neutral Surface + Subtle Purple Accents
+   Uses native system fonts so no third-party CDN requests are made. */
+
+:root {
+    --bg-canvas: #F8F9FB;
+    --bg-sidebar: #F3F4F8;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F3F4F6;
+    --bg-accent-soft: #F3F0FF;
+    --bg-accent-hover: #EDE9FE;
+
+    --border-subtle: #E5E7EB;
+    --border-strong: #D1D5DB;
+    --border-accent: #DDD6FE;
+
+    --text-primary: #111827;
+    --text-secondary: #4B5563;
+    --text-muted: #6B7280;
+
+    --accent: #6D28D9;
+    --accent-hover: #5B21B6;
+    --accent-light: #7C3AED;
+
+    --status-green-bg: #ECFDF5;
+    --status-green-fg: #047857;
+    --status-green-border: #A7F3D0;
+
+    --status-amber-bg: #FFFBEB;
+    --status-amber-fg: #B45309;
+    --status-amber-border: #FDE68A;
+
+    --status-red-bg: #FEF2F2;
+    --status-red-fg: #B91C1C;
+    --status-red-border: #FECACA;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+    --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.05);
+}
+
+/* Base typography & canvas */
+html, body, [class*="css"], .stApp {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+}
+
+/* Hide noisy default Streamlit chrome while keeping sidebar toggle */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+[data-testid="stDeployButton"] {display: none;}
+[data-testid="stDecoration"] {display: none;}
+
+header[data-testid="stHeader"] {
+    background: rgba(248, 249, 251, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(229, 231, 235, 0.6);
+}
+
+/* Main container spacing */
+.block-container {
+    padding-top: 2.2rem !important;
+    padding-bottom: 2.5rem !important;
+    max-width: 1080px !important;
+}
+
+/* Sidebar styling */
+section[data-testid="stSidebar"] {
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-subtle);
+}
+
+section[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Brand header in sidebar */
+.lm-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 2px 12px 2px;
+}
+
+.lm-brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(109, 40, 217, 0.25);
+}
+
+.lm-brand-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.lm-brand-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.2;
+}
+
+/* Status pills */
+.lm-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    border: 1px solid transparent;
+}
+
+.lm-pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.lm-pill-online {
+    background: var(--status-green-bg);
+    color: var(--status-green-fg);
+    border-color: var(--status-green-border);
+}
+.lm-pill-online .lm-pill-dot {
+    background: #10B981;
+}
+
+.lm-pill-warn {
+    background: var(--status-amber-bg);
+    color: var(--status-amber-fg);
+    border-color: var(--status-amber-border);
+}
+.lm-pill-warn .lm-pill-dot {
+    background: #F59E0B;
+}
+
+.lm-pill-offline {
+    background: var(--status-red-bg);
+    color: var(--status-red-fg);
+    border-color: var(--status-red-border);
+}
+.lm-pill-offline .lm-pill-dot {
+    background: #EF4444;
+}
+
+.lm-pill-model {
+    background: var(--bg-accent-soft);
+    color: var(--accent);
+    border-color: var(--border-accent);
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 11.5px;
+}
+
+/* Section headings in sidebar */
+.lm-sidebar-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 14px 0 6px 2px;
+}
+
+/* Primary & secondary button polish */
+.stButton > button[kind="primary"] {
+    background-color: var(--accent) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--accent) !important;
+    border-radius: var(--radius-sm) !important;
+    font-weight: 500 !important;
+    box-shadow: var(--shadow-xs) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: var(--accent-hover) !important;
+    border-color: var(--accent-hover) !important;
+}
+
+.stButton > button[kind="secondary"] {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    background-color: var(--bg-accent-soft) !important;
+    border-color: var(--border-accent) !important;
+    color: var(--accent) !important;
+}
+
+/* Sidebar conversation list button styling */
+section[data-testid="stSidebar"] .stButton > button[kind="tertiary"] {
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding: 0.42rem 0.65rem !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-secondary) !important;
+    font-weight: 450 !important;
+    font-size: 13.5px !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="tertiary"]:hover {
+    background-color: #E9EBF2 !important;
+    color: var(--text-primary) !important;
+}
+
+/* Page header bar */
+.lm-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+    margin-bottom: 18px;
+}
+
+.lm-page-title {
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.lm-page-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 2px 0 0 0;
+}
+
+/* Chat message cards */
+.lm-msg-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.lm-msg-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.lm-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.lm-avatar-user {
+    background: #E5E7EB;
+    color: #374151;
+}
+
+.lm-avatar-assistant {
+    background: var(--accent);
+    color: #FFFFFF;
+}
+
+.lm-msg-time {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.lm-user-card {
+    background: var(--bg-accent-soft);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin: 10px 0;
+}
+
+.lm-assistant-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px 16px 10px 16px;
+    margin: 10px 0;
+    box-shadow: var(--shadow-xs);
+}
+
+/* Override Streamlit default chat_message container to match minimalist aesthetic */
+div[data-testid="stChatMessage"] {
+    background: transparent !important;
+    border: none !important;
+    padding: 0.25rem 0 !important;
+}
+
+/* Welcome screen */
+.lm-welcome-box {
+    text-align: center;
+    padding: 36px 20px 24px 20px;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.lm-welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--border-accent);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.lm-welcome-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+}
+
+.lm-welcome-desc {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin: 0 auto;
+    max-width: 560px;
+}
+
+/* Generic elevated card */
+.lm-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-xs);
+    margin-bottom: 14px;
+}
+
+.lm-card-title {
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--text-primary);
+    margin: 0 0 4px 0;
+}
+
+.lm-card-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Metric tile */
+.lm-metric-tile {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-xs);
+    height: 100%;
+}
+
+.lm-metric-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.lm-metric-value {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.lm-metric-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Tag badges for measured vs estimated */
+.lm-tag-measured {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--status-green-bg);
+    color: var(--status-green-fg);
+    border: 1px solid var(--status-green-border);
+    vertical-align: middle;
+}
+
+.lm-tag-estimated {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--status-amber-bg);
+    color: var(--status-amber-fg);
+    border: 1px solid var(--status-amber-border);
+    vertical-align: middle;
+}
+
+/* Comparison response panel */
+.lm-compare-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.lm-compare-model {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--accent);
+}
+
+.lm-compare-stat {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--bg-subtle);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Chat input bar polish */
+[data-testid="stChatInput"] textarea {
+    font-size: 14.5px !important;
+}
+
+[data-testid="stChatInput"] > div {
+    border-radius: var(--radius-md) !important;
+    border-color: var(--border-strong) !important;
+    background: var(--bg-surface) !important;
+}
+
+[data-testid="stChatInput"] > div:focus-within {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.14) !important;
+}
+
+/* Inputs & selectboxes */
+div[data-baseweb="select"] > div {
+    border-radius: var(--radius-sm) !important;
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+/* Subtle horizontal dividers */
+hr {
+    border-color: var(--border-subtle) !important;
+    margin: 0.9rem 0 !important;
+}
+
+/* Code blocks inside chat */
+pre {
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+/* Subtle polished tabs */
+button[data-baseweb="tab"] {
+    font-weight: 550 !important;
+    font-size: 13.5px !important;
+    color: var(--text-secondary) !important;
+    padding: 8px 14px !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--accent) !important;
+}
+
+/* Info callout banner for metric definitions */
+.lm-callout {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    margin: 10px 0 14px 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.lm-callout strong {
+    color: var(--text-primary);
+}
+
