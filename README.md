@@ -1,6 +1,7 @@
 # LocalMind — Local Open-Source LLM Chatbot
 
 **Course Topic:** *Create Simple Chatbot with Open Source LLMs (LLM will be on your computer)*  
+**Project Type:** University Generative AI Course — Group Project  
 **Stack:** Python · Streamlit · Ollama · SQLite · `requests`
 
 ---
@@ -235,3 +236,16 @@ RUN_OLLAMA_INTEGRATION=1 .venv/bin/pytest -v tests/test_app_smoke.py
 3. **Tokenizer Differences Across Models:** Tokens-per-second (`tok/s`) cannot be compared purely as text-length throughput across different model families (e.g., Llama vs. Qwen vs. Gemma) because each family uses a different vocabulary and tokenizer.
 4. **Estimated vs. Measured Model RAM:** Host RAM (`psutil`) and on-disk model sizes are *measured*, while per-model runtime RAM requirements shown in System Status are *estimates* (`1.2 × disk size + 0.3 GiB`) because actual allocation varies with context length and KV cache settings.
 5. **Context Window Cap:** To keep local generation responsive on consumer hardware, the app sends up to the most recent 30 messages (`MAX_CONTEXT_MESSAGES` in `config.py`) per request.
+
+---
+
+## 11. Project Team & Task Distribution
+
+This project was developed collaboratively as a **university Generative AI course group project**. Responsibilities were divided across system architecture, local LLM integration, frontend UI/UX, database & diagnostics, and experimental evaluation & testing:
+
+| Team Member | Role | Core Responsibilities & Modules |
+| :--- | :--- | :--- |
+| **Berra Ersoy** | Project Lead, System Architecture & Local LLM Backend | Overall project architecture and entry routing (`app.py`, `config.py`), local Ollama REST API integration and token streaming (`services/ollama_service.py`), chat session & multi-turn context orchestration (`services/chat_service.py`), repository setup and integration coordination. |
+| **Simge Durak** | Frontend Development & UI/UX Design | Minimalist visual theme and custom styling (`assets/styles.css`, `.streamlit/config.toml`), conversational chat interface with starter prompts, timestamps, and copy action (`components/chat_interface.py`), sidebar navigation & session management (`components/sidebar.py`), shared UI helpers (`components/ui_helpers.py`). |
+| **Aslı Sıla Çaralan** | Database Engineering & System Diagnostics | SQLite relational schema and persistence layer for conversations, messages, and experiment records (`database/db.py`), System Information & measured vs. estimated RAM diagnostics (`services/system_service.py`, `components/system_status.py`), offline/error-handling verification. |
+| **Duygu Dağ** | Model Comparison, Experimental Evaluation & QA | Quick Comparison and multi-run Experimental Evaluation engine, latency/throughput statistics, consistency analysis, Altair comparison charts, and CSV export (`services/comparison_service.py`, `components/model_comparison.py`), automated unit & integration test suite (`tests/`), documentation and experimental limitations analysis (`README.md`). |
