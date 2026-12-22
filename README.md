@@ -14,13 +14,13 @@ There is **no cloud AI fallback** anywhere in the codebase. If Ollama is stopped
 
 ---
 
-## 2. Project Objectives
+## 2. Project Objectives 
 
 1. **Demonstrate real local LLM execution** using open-source models (such as Llama 3.2, Qwen 2.5, and Gemma) running on consumer hardware.
 2. **Build a practical, polished conversational interface** supporting multi-turn conversation memory, real-time token streaming, timestamps, response copying, and multiple saved sessions.
 3. **Persist conversations locally** using SQLite so chat history remains available across restarts.
 4. **Compare local models objectively** through a dedicated **Model Comparison** module that sends the same prompt to two locally installed models and reports actual measured latency and throughput.
-5. **Expose transparent system diagnostics** showing Ollama runtime health, local model inventory, and clearly distinguished *measured* vs. *estimated* memory figures.
+5. **Expose transparent system diagnostics** showing Ollama runtime health, local model inventory, and clearly distinguished *measured* vs. *estimated* memory figures .
 
 ---
 
@@ -32,7 +32,7 @@ A **Large Language Model (LLM)** is a deep neural network—typically based on t
 ### What are Open-Source (Open-Weight) LLMs?
 Open-source / open-weight LLMs (such as Meta's **Llama 3.2**, Alibaba's **Qwen 2.5**, Google's **Gemma**, and Mistral models) publish their trained model weights publicly. Instead of being locked behind a vendor's cloud endpoint, these weights can be quantized (for example, into 4-bit GGUF format) so they fit inside the RAM of an everyday laptop and execute locally without per-token API fees.
 
-### Why is Ollama Used?
+### Why is Ollama Used ?
 Running raw neural-network weights manually requires managing model formats, C++/GPU acceleration backends (Apple Metal, CUDA, CPU AVX), quantization, prompt chat templates, and HTTP serving. **Ollama** packages all of this into a lightweight local runtime built on `llama.cpp`:
 - One-command model downloads (`ollama pull llama3.2:1b`).
 - Automatic hardware acceleration (Apple Silicon Metal, NVIDIA CUDA, or CPU).
